@@ -7,6 +7,7 @@ class TicTacToe:
     
     def make_move(self, position):
         """Realiza un movimiento en la posición (0-8)"""
+        # Validaciones
         if self.game_over:
             raise Exception("El juego ya terminó")
         
@@ -16,13 +17,17 @@ class TicTacToe:
         if self.board[position] != " ":
             raise Exception("Casilla ocupada")
         
+        # Hacer movimiento
         self.board[position] = self.current_player
         
+        # Verificar ganador
         if self._check_winner():
             self.winner = self.current_player
             self.game_over = True
+        # Verificar empate
         elif self._is_draw():
             self.game_over = True
+        # Cambiar jugador
         else:
             self._switch_player()
     
